@@ -1,0 +1,16 @@
+version: "3"
+
+tasks:
+  build:
+    cmds:
+      - go mod tidy
+      - go build -o main ./cmd/server/main.go
+    silent: true
+  run:
+    cmds:
+      - ./main
+    silent: true
+  check:
+    cmds:
+      - sqlite3 app.db "SELECT * FROM users;"
+    silent: true
